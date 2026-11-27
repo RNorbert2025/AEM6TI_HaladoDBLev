@@ -1,0 +1,388 @@
+ker-ter
+
+CREATE TABLE Korok (
+Sugar number(4) PRIMARY KEY
+Kerulet nuber,
+Terulet number
+);
+
+b.)
+Desc Korok;
+
+c)
+SQL parancs 
+SELECT 1 Sugar, 2*1*3.141592654 kerület from dual;
+
+d)
+
+CREATE OR REPLACE Fuunction PI RETURN number AS
+BEGIN
+RETURN 3.141592654
+END;
+
+select 1 sugar, 2*1*PI() kerület
+
+e)
+DECLARE
+	Sugar number:=1;
+	Kerulet number;
+BEGIN
+	Kerulet :=2*sugar*PI();
+	DBMS_OUTPUT.PUT_LINE('sugar: '//Sugar//' Kerulet: '
+	//Kerulet);
+END;
+
+f)
+DECLARE
+	Sugar NUMBER :=1;
+	tERULET number;
+BEGIN
+	Terulet :=POWER(Sugar, 2)*PI();
+	DBMS_OUTPUT.PUT_LINE(
+		'Sugár_ '//Sugar//'Terület: '//Terulet
+	);
+END;
+
+g)
+DECLARE
+	kERÜLET NUMBER;
+	x number:= 1;
+	y number:= 5;
+BEGIN
+	
+
+h)
+BEGIN
+	FOR i IN x..y LOOP
+	Kerulet:= 2*i*PI();
+	DBMS_OUTPUT.PUT_LINE ('Sugar: '//i//' Kerulet: '
+	//Kerulet);
+	END LOOP;
+END;
+
+BEGIN
+	Kor (1, 5);
+END
+
+i)
+CREATE OR REPLACE Procedure Circler (y in number, y in number( IS
+	Circumference:= 2*i*PI();
+	Area number;
+BEGIN
+	FOR i IN y..y LOOP
+	Circumference:= 2*i*PI();
+	Area:= POWER(i, 2)*PI();
+	DBMS_OUTPUT.PUT_LINE ('Radius: '//i//' Circumference: '
+	//Circumference//' Area: '//Area);
+END LOOP
+END;
+
+j)
+
+CREATE TABLE Korok (
+	Sugar NUMBER,
+	Kerulet NUMBER,
+	Terulet NUMBER
+);
+
+CREATE OR REPLACE Procedure Circler (y in number, y in number( IS
+	Kerulet number;
+	Terulet number
+BEGIN
+	FOR i IN x..y LOOP
+	Kerulet:= 2*i*PI();
+	Terulet:= POWER(i, 2*PI();
+	INSERT INTO Korok VALUES (i, Kerulet, Terulet);
+	END LOOP;
+	DBMS_OUTPUT.PUT_LINE ('A kör táblába bekerültek az adatok.');
+END
+
+SELECT * FROM Korok;
+
+'''''''''''''''''''''''''''''''''''''''
+
+PL SQL ALAPJAI
+
+4)
+declare
+	t VRACHAR(20) := 'Rozgonyi Norbert';
+begin
+	SELET UPPER(t) INTO t FROM dual;
+	dbms_output.pu_line((t));
+
+	SELET LOWER(t) INTO t FROM dual;
+	dbms_output.pu_line((t));
+
+	SELET INITCAP(t) INTO t FROM dual;
+	dbms_output.pu_line((t));
+end;
+
+6)
+DECLAR
+	d DATE;
+BEGIN
+	SELECT sysdate INTO d from dual;
+	dbms_output.pu_line((d));
+END;
+
+'''''''''''''''''''''''''''''
+
+PL SQL VEZÉRLÉSI SZERKEZETEK
+
+1)
+DECLARE
+	x NUMBER :=25;
+BEGIN
+	IF x<10 THEN
+	DBMS_OUTPUT.PUT_LINE ('A szám kisebb mint 10');
+
+	ELSEIF x < 20 THEN
+	DBMS_OUTPUT.PUT_LINE ('A szám 10 és 20 között van');
+
+	ELSEIF x < 20 THEN
+	DBMS_OUTPUT.PUT_LINE ('A szám kisebb mint 20');
+
+	ELSE
+	DBMS_OUTPUT.PUT_LINE ('A szám 20 vagy nagyobb');
+	END IF;
+END;
+
+3)
+1)
+DECLARE
+	besosztas VARCHAR(10) :='dev';
+BEGIN
+	CASE
+		WHEN beosztas = 'dev' THEN dbms_output.put_line('Fejleszto, tervezo');
+		WHEN beosztas = 'root' THEN dbms_output.put_line('Rendszergazda (UNIX/LINUS)');
+		WHEN beosztas = 'admin' THEN dbms_output.put_line('Rendszergazda , (Windows)');
+		WHEN beosztas = 'dba' THEN dbms_output.put_line('Adatbazis, Adminisztrator');
+		WHEN beosztas = 'coder' THEN dbms_output.put_line('Programozo');
+		WHEN beosztas = 'sec' THEN dbms_output.put_line('Adminisztrativ');
+		ELSE dbms_output.put_line('egyedi munkakor');
+	END CASE;
+END;
+
+For While
+
+4)
+DECLARE
+	n number :=10;
+BEGIN
+	FOR i IN 1..10 LOOP
+	dbms_output.put_line(TO_CHAR(i));
+END LOOP;
+END;
+
+
+SQLlite-ba:
+
+DECLARE
+	TYPE tomb IS VARRAY(3) OF NUMBER
+
+	arak tomb := tomb (1500000, 2200000, 1800000);
+
+BEGIN
+	FOR i IN 1..arak COUNT LOOP
+	DBMS_OUTPUT.PUT_LINE (arak(i)));
+	END LOOP;
+END;
+
+sqlite3:
+5)
+
+CREATE TABLE AUTO1 (
+	rsz char(6) primary key,
+	tipus char(30),
+	szin char(20),
+	kor number(3),
+	ar number(10)
+	);
+	
+	desc auto1;
+
+instert into auto1 values ('ABC500', 'Opel Corsa', piros', 8, 800000);
+instert into auto1 values ('MCC325', 'Opel Insignia', fekete', 2, 6800000);
+instert into auto1 values ('BBM104', 'Suzuki Swift', piros', 5, 1500000);
+instert into auto1 values ('CHR411', 'Renault Twingo', piros', 12, 700000);
+instert into auto1 values ('JRZ932', 'BMW M3', fekete', 5, 4500000);
+
+Select * from auto1;
+
+c)
+
+declare
+	x number(2) :=7;
+begin
+	update auto1 set arr=ar*0.9 where kor>=x;
+end;
+
+select * from auto1;
+
+d)
+declare
+	x auto1.ar%type;
+begin
+	select avr(ar) into x from auto1;
+	dbms_output.put_line(x);
+end;
+
+select * from auto1;
+
+f)
+
+declare
+	x auto1%rowtype;
+begin
+	SELECT * INTO x FROM auto1 WHERE rsz = 'ABC500';
+	dbms_output.put_line(x.ar);
+end;
+
+select * from auto1;
+
+declare
+	a auto1.rsz%type := "SXS372'
+	b auto1.tipus%type:= 'Kia';
+	c auto1.szin%type:= 'feher'
+	d auto1.kor%type := 11;
+	e auto1.ar%type := 3000000;
+begin
+	insert into auto1 values (a,b,c,d,e);
+end;
+
+select * from auto1;
+
+h)
+declare
+	x auto.kor%type :=3;
+begin
+	delete from auto1 whwrw kor = x;
+end;
+
+
+select * from auto1;
+
+CREATE TABLE Naplo
+(
+	Adat NUMBER(10,2),
+	Datum DATE,
+	Szemely VARCHAR2 (20)
+);
+desc naplo
+
+i)
+DECLARE
+	x auto1.ar%TYPE;
+BEGIN
+	SELECT AVG(ar) INTO x FROM auto1;
+	INSERT INTO Naplo VALUES (x, SYSDATE, USER);
+END;
+
+select * from naplo;
+
+45)
+
+CREATE TABLE Auto2 (
+	ID number(4) PRIMARY KEY,
+	Rendszam varchar2(6),
+	Tipus varchar(30),
+	Szin varhar2(20),
+	Kor number(3)
+	Ar number(10),
+	Muszaki_erv date
+	);
+
+desc auto2;
+BEGIN
+
+INSERT INTO Auto2 VALUES (1, 'ABC123', Opel Corsa','Piros',6,3200000,TO_DATE('05.08.2024','DD-MM-YYYY'));
+INSERT INTO Auto2 VALUES (2, 'QWJ612', Suzuki Alto','Kék',15,5200000,TO_DATE('05.08.2024','DD-MM-YYYY'));
+
+END;
+
+select * from auto2;
+
+SELECT sysdate FROM dual;
+
+CREATE OR REPLACE Procedure Atlag AS
+	b Auto2.Ar%TYPE;
+BEGIN
+SELECT AVG(Ar) INTO b FROM Auto2;
+	DMBS_OUTPUT.PUT_LINE(b);
+END;
+
+BEGIN
+	Atlag;
+End;
+
+2)
+
+CREATE OR REPLACE Procedure Atlag AS
+	x Auto2.Ar%TYPE;
+	xb1 varchar(30);
+BEGIN
+SELECT AVG(Ar) INTO x FROM Auto2;
+	xb1:= TO_CHAR(x, '9G99G999G999');
+	xb1_= LTRIM (REPLACE(xb1, ',', ' '));
+	DMBS_OUTPUT.PUT_LINE('Eredmény: '//xb1//' HUF');
+END;
+BEGIN
+Atlag;
+END;
+
+3)
+
+CREATE OR REPLACE Function RendszamSzin(rszbe in cghar) RETURN char AS
+	b auto2.szin%type;
+BEGIN
+	SELECT Szin INTO b FROM Auto2 WHERE Rendszam= rszbe;
+	RETURN b;
+END;
+
+SELECT Rendszamszin ('ABC123') FROM Dual;
+//VAGY
+DECLARE
+	b char(40);
+BEGIN
+	b := RendszamSzin('ABC123');
+	DBMS_OUTPUT.PUT_LINE(b);
+END;
+
+ELJÁRÁS:
+REATE OR REPLACE Produce Ujrekord (idbe in number, rszbe in char,
+ tipbe in char, szinbe in char, korbe in number,
+arbe in number, muszbe in date) is
+BEGIN
+INSERT INTO Auto2 VALUES (idbe, rszbe, tipbe, szinbe, korbe, arbe, muszbe);
+END;
+
+select * from auto2
+
+BEGIN
+	Ujrekord (14, 'RRR555', 'Ford Kuga', 'szürke', 5, DATE '2017-06-05');
+END;
+
+AUTOMODOST:
+
+CREATW OR REPLACE Procedure AutoModosit (idbe in number, szinbe in char) is
+BEGIN
+	UPDATE Auto2 SET Szin = szinbe WHERE ID = idbe;
+END;
+
+BEGIN
+	AutoModosit(14, 'Gafit szürke');
+END;
+
+select * from auto2;
+
+atlagar
+
+CREATE OR REPLACE Function SzinAtlagAr (szinbe in char) RETURN int AS
+	atlag int:= 0;
+BEGIN
+	SELECT avg(Ar) INTO alag FROM Auto2 WHERE Szin= színbe;
+	RETURN atlag;
+END;
+
+
+SELECT SzinAtlagAr (
