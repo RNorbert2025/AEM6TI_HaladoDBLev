@@ -1,0 +1,10 @@
+CREATE TABLE Auto (
+	Rendszam char(7) PRIMARY KEY,
+	Tipus char(25),
+	Szin char(15),
+	Kor number(3),
+	Ar number(10),
+	Tulaj char(3),
+	foreign key(Tulaj) references Tulajdonos(Ekod)
+
+

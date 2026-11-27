@@ -1,0 +1,74 @@
+1,
+declare
+	x auto2.tipus%type;
+begin
+	select Tipus into x from auto2 where Rendszam='ABC123';
+	dbms_output.put_line('Az uautó típusa: '//x);
+end;
+
+2,
+
+CREATE OR REPLEACE PROCEDURE
+	rsz auto2.tipus%type;
+BEGIN
+	SELECT Rendszam into rsz FROM Auto2 where tipus= betip;
+
+EXEPTION
+	WHEN no_data_foun THEN
+	dbms_output.put_line('Hiba: Nincs ilyen típus!');
+	WHEN too_many_rows THEN
+	dbms_output.put_line ('Több ilyen típus létezik!');
+END;
+
+select * from auto2;
+
+BEGIN
+TipusRendszám('mercedes');
+END;
+
+BEGIN
+TipusRendszám('Opel');
+END;
+
+3,
+CREATE OR REPLEACE PROCEDURE TorolRendszám (rszbe char) as
+	db int;
+	rsz_kivitel exception;
+begin
+	SELECT count(*) INTO db FROM Auto2 WHERE rendszam= rszbe;
+	if db=0 then raise rsz kivitel;
+	else DELETE FROM Auto2 WHERE rendszam=rszbe;
+	end if;
+EXCEPTION
+	when rsz_kivitel then dbms_output.put_line (Hibás rendszám: '//rszbe);
+end;
+
+select * from auto2
+
+BEGIN
+	TorolRendszám ('nko977');
+END;
+
+3,
+creat or replace pROCEDURE sZAMOL (a int, muv varchar, b int) is
+	ert float;
+	jel char(1);
+	hibas_muvelet exception;
+BEGIN	CASE muv
+	WHEN 'meg' THEN BEGIN ert:=a + b; jel:= '+'; END;
+	WHEN 'bol' THEN BEGIN ert:=a - b; jel:= '-'; END;
+	WHEN 'szor' THEN BEGIN ert:=a * b; jel:= '*'; END;
+	WHEN 'oszt' THEN BEGIN ert:=a / b; jel:= '/'; END;	
+ end case;
+	dbms_output.put_line (a//jel//b//' = '//ert);
+EXCEPTION
+	WHEN hibas_muvelet THEN
+	dbms_output-put_line('Hibás művelet! Lehet: meg, bol, szor, oszt!');
+end;
+
+BEGIN
+	SZAMOL (3,'oszt',5);
+END;
+
+4,
+

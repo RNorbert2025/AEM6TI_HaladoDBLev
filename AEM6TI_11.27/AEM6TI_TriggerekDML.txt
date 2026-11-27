@@ -1,0 +1,53 @@
+CREAT TABLE AutoNaplo (
+	Datum timestamp,
+	Esemeny varchar2(30),
+	Adat varchar2(150)
+);
+
+describe AutoNaplo;
+
+Select * from AutoNaplo;
+
+DELETE FROM Autonaplo;
+
+C1;
+
+Trigger neve: AutoInsert
+
+CREAT OR REPLACE Trigger TriggerAutoInsert AFTER INSERT ON Auto2 FOR EACH ROW
+BEGIN
+	INSERT INTO AutoNaplo VALUES(sysdate, 'Beszúrás', :new.ID//'_'
+	//:new.Rendszam//'_'//:new-Tipus//'_'//:new.Szin//'_'//:new.Kor
+		//'_'//:new.Ar//'_'//:newMuszaki_erv);
+END;
+
+
+C2;
+
+CREATE OR REPLACE Trigger TriggerAutoUpdate AFTER UPDATE ON Auto2 FOR EACH ROW
+BEGIN
+	INSERT INTO Autonaplo VALUES (sysdate , 'Módosítás', :new.ID//'_'
+	//:new.Rendszam//'_'//:new_Tipus//'_'//:new.Szin//'_'//:new.Kor
+		//'_'//:new.Ar//'_'//:newMuszaki_erv);	
+END;
+
+C3;
+CREATE OR REPLACE Trigger TriggerAutoDelete AFTER DELETE ON Auto2 FOR EACH ROW
+BEGIN
+	INSERT INTO Autonaplo VALUES (sysdate , 'Törlés', :old.ID//'_'
+	//:new.Rendszam//'_'//:new_Tipus//'_'//:new.Szin//'_'//:new.Kor
+		//'_'//:new.Ar//'_'//:newMuszaki_erv);	
+END;
+
+
+C4;
+
+BEGIN
+	AutoCsomag.UjAuto (17,'SLK228','Mercedes','Piros',6,7200000, TO_DATE('15-11-2026', 'DD-MM-YYYY'));
+	AutoCsomag.AutoModosit (17, 'Ezüst');
+	AutoCsomag.AutoTorol(17);
+END;
+
+SELECT * FROM AutoNaplo;
+Select * from Auto2;
+
