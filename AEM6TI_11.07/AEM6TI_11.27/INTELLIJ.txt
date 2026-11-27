@@ -1,0 +1,130 @@
+autodb filet be kell tölteni.
+
+készítsünk 2 osztályt
+DBMetholds
+Program
+
+DBMethold:
+packages AEM6TI;
+
+import java.sql.*;
+
+public class DbMethods
+{
+    final static String url = "jdbc:sqlite:C:/sqlite3/autodb";
+
+    public static void Register() {
+        //Java beépített metódus, SQLite JDBC driver osztályának a neve
+        //egy osztályt a teljes neve alapján megkeres és betölt a JVM-be (Java Virtual Machine)
+        try {
+            Class.forName("org.sqlite.JDBC");
+        } catch (ClassNotFoundException e) {
+            System.out.println("Class not found exception: " + e.getMessage());
+        }
+    }
+
+    public static Connection Connect() {
+        Connection conn = null;
+        try {
+            conn = DriverManager.getConnection(url);
+        } catch (SQLException e) {
+            System.out.println(e.getMessage());
+        }
+        return conn;
+    }
+}
+ public static void DisConnect(Connection conn) { 2 usages
+        if(conn != null) {
+            try {
+                conn.close();
+            }
+            catch (SQLException e) {
+                System.out.println(e.getMessage());
+            }
+        }
+    }
+    //CommandExec(String command) metódus egy SQL-utasítást kap paraméterként,
+    // adatbázis-kapcsolatot hoz létre,
+    //egy Statement objektum segítségével végrehajtja az utasítást
+
+    public static void CommandExec(String command) {
+        Connection conn = Connect();
+
+        try {
+            Statement s = conn.createStatement();
+            s.execute(command);
+        }
+        catch (SQLException e) {
+            System.out.println("Command: " + command);
+            System.out.println(e.getMessage());
+        }
+	DisConnect(conn);
+}
+
+//ReadAllData()
+    public static void ReadAllData() {
+        String rendszam = "";
+        String tipus = "";
+        String szin = "";
+        String tulaj = "";
+        int kor = 0;
+        int ar = 0;
+
+        String sqlp = "SELECT Rendszam, Tipus, Szin, Kor, Ar, Tulaj FROM AUTO";
+        Connection conn = Connect();
+
+        System.out.println("Autó tábla\n");
+
+        //SQL-utasítást a JDBC Statement objektuma hajtja végre,
+        // az eredményeket pedig a ResultSet tárolja.
+        try {
+            Statement statement = conn.createStatement();
+            ResultSet result_set = statement.executeQuery(sqlp);
+
+	 //rekordokat egyenként beolvassuk és megjelenítjük a konzolon.
+
+            while(resoult_set.next()) {
+                rendszam = resoult_set.getString("Rendszam");
+                tipus = resoult_set.getString("Tipus");
+                szin = resoult_set.getString("Szin");
+                kor = resoult_set.getInt("Kor");
+                ar = resoult_set.getInt("Ar");
+                tulaj = resoult_set.getString("Tulaj");
+                System.out.println(
+                        rendszam + "\t" +
+                        tipus + "\t" +
+                        szin + "\t" +
+                        kor + "\t" +
+                        ar + "\t" +
+                        tulaj
+                );
+            }
+	resoult_set.close();
+
+}
+CATCH (SQLException e) {
+	System.out.println(e.getMessage());
+}
+Disconnect(conn);
+
+
+
+Program:
+
+package AEM6TI;
+
+public class Program {
+
+    //static DbMethods DBm = new DbMethods();
+
+    public static void main(String[] args) {
+
+        //az utasítás meghívja a DbMethods osztály Register() nevű statikus metódusát.
+        DbMethods.Register();
+
+        DbMethods.ReadAllData();
+
+    }
+}
+
+

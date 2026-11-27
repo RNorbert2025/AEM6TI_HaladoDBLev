@@ -1,0 +1,47 @@
+2,
+CREAT OR REPLACE Procedure UjAuto (idbe in number, rszbe in char, tipbe in char,
+	szinbe  (fenyképről ird be)
+
+CREAT OR REPLACE procedure AutoModosit (idbe in number, szinbe in char) is
+BEGIN
+	UPDATE Auto2 SET Szin= szinbe WHERE ID = idbe;
+END;
+
+Select from * auto2
+
+3;
+
+CREAT OR REPLAE Procedure AutoTorol (idbe in number) is
+BEGIN
+	DELETE FROM Auto2 WHERE ID = isbe;
+END;
+
+4,
+CREAT OR REPLACE Package AutoCsomag as
+	Procedure UjAuto (idbe in number, rszbe in char, tipbe in char,
+		szinbe in char, korbe in number, arbe in number, muszbe in char);
+	Procedure AutoModosit (idbe in number, sziinbe in char);
+	procedure AutoTool (idbe in number);
+END AutoCsomag;
+
+5;
+CREAT OR REPLACE Package body Autocsomag as
+Procedure UjAuto (idbein number, szinbe in char)is
+BEGIN
+	INSERT INTO Auto2 VALUES (idbe, rszbe, tipbe, szinbe, korbe, arbe, muszbe);
+END;
+
+6,
+BEGIN
+	AutoCsomag.UjAuto (16, 'BLB215', 'BMW', 'Fekete', 3, 15900000, TO_DATE('03.11.2026', 'DD.MM.YYYY'));
+END
+Select * from auto2;
+
+BEGIN
+	AutoCsomag.AutoModosit (16, 'Ezust');
+END;
+
+BEGIN
+	AutoCsomag.AutoTorol(16);
+END;
+
